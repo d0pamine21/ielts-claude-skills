@@ -1,0 +1,23 @@
+{
+  "skill_name": "ielts-speaking-marker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Please process the IELTS speaking PDF 'IE2504_End_of_Course_6.0_Speaking.pdf' — it's in my Speaking folder. Read the annotations on pages 1 to 3, identify the circled descriptors for each student, convert them to codes, score each criterion, and compile everything into an Excel spreadsheet.",
+      "expected_output": "An Excel file with 3 student rows (K. My, Bao Vy, Hien Nhi), correct codes per criterion, criterion scores (K. My: FC=6 LR=5 GRA=6 PRO=5, Bao Vy: FC=5 LR=6 GRA=6 PRO=6, Hien Nhi: FC=5 LR=5 GRA=6 PRO=6), overall scores (5.5, 6.0, 5.5), and a class average summary row.",
+      "files": ["IE2504_End_of_Course_6.0_Speaking.pdf"]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a batch of speaking assessment sheets in 'Speaking_Batch2.pdf'. Each page is one student — I've circled the relevant band descriptors by hand. Can you read the annotations, figure out the codes and scores, and give me an Excel file with all the results?",
+      "expected_output": "An Excel file with one row per student page found in the PDF, with FC/LR/GRA/PRO codes and scores extracted from circled annotations, overall scores rounded to nearest 0.5, and a summary average row at the bottom.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Mark these speaking sheets for me — the PDF is called 'EOC_Speaking_May2026.pdf'. Students are on pages 1–5. Extract my circles, give me the codes, scores, and an Excel report. Make sure the overall score follows IELTS rounding (nearest 0.5).",
+      "expected_output": "An Excel file with 5 student rows, correct code extraction, criterion scores computed as mean of band numbers rounded to nearest whole, overall rounded to nearest 0.5, conditional colour formatting (green ≥7, yellow 6–6.5).",
+      "files": []
+    }
+  ]
+}
