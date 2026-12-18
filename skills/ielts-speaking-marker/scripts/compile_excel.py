@@ -9,7 +9,7 @@ Usage:
 JSON schema (list of student objects):
 [
   {
-    "name": "K. My",
+    "name": "Student A",
     "page": 1,
     "fc_codes": "FC-6-1, FC-6-2, FC-5-3",
     "fc": 6,
@@ -37,13 +37,7 @@ try:
     )
     from openpyxl.utils import get_column_letter
 except ImportError:
-    print("openpyxl not found. Installing...")
-    import subprocess
-    subprocess.check_call([sys.executable, "-m", "pip", "install",
-                           "openpyxl", "--break-system-packages", "-q"])
-    import openpyxl
-    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-    from openpyxl.utils import get_column_letter
+    sys.exit("openpyxl is not installed. Install it first, e.g.:  python3 -m pip install openpyxl")
 
 
 # ── Colour palette ────────────────────────────────────────────────────────────

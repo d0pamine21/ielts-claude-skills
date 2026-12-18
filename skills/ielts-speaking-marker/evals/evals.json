@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Please process the IELTS speaking PDF 'IE2504_End_of_Course_6.0_Speaking.pdf' — it's in my Speaking folder. Read the annotations on pages 1 to 3, identify the circled descriptors for each student, convert them to codes, score each criterion, and compile everything into an Excel spreadsheet.",
-      "expected_output": "An Excel file with 3 student rows (K. My, Bao Vy, Hien Nhi), correct codes per criterion, criterion scores (K. My: FC=6 LR=5 GRA=6 PRO=5, Bao Vy: FC=5 LR=6 GRA=6 PRO=6, Hien Nhi: FC=5 LR=5 GRA=6 PRO=6), overall scores (5.5, 6.0, 5.5), and a class average summary row.",
+      "expected_output": "An Excel file with 3 student rows (Student A, Student B, Student C), correct codes per criterion, criterion scores (Student A: FC=6 LR=5 GRA=6 PRO=5, Student B: FC=5 LR=6 GRA=6 PRO=6, Student C: FC=5 LR=5 GRA=6 PRO=6), overall scores (5.5, 6.0, 5.5), and a class average summary row.",
       "files": ["IE2504_End_of_Course_6.0_Speaking.pdf"]
     },
     {

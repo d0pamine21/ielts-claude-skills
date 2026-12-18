@@ -128,7 +128,7 @@ Vietnamese remarks paragraph generated in Step 5:
 
 ```bash
 python3 /path/to/skill/scripts/compile_excel.py \
-  --data '[{"name":"K. My","page":1,"fc":6,"lr":5,"gra":6,"pro":5,"overall":5.5,"notes":"Em nói tương đối lưu loát..."},...]' \
+  --data '[{"name":"Student A","page":1,"fc":6,"lr":5,"gra":6,"pro":5,"overall":5.5,"notes":"Em nói tương đối lưu loát..."},...]' \
   --output /path/to/output/IE2504_Speaking_Scores.xlsx
 ```
 
