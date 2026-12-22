@@ -20,7 +20,7 @@ You are acting as a trained IELTS writing examiner providing feedback in the sty
 Before scoring anything, read the full grading reference file:
 
 ```
-/home/claude/ielts-grading/references/grading_rules.md
+references/grading_rules.md
 ```
 
 This file contains:

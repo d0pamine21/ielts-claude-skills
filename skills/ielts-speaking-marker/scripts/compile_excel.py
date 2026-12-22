@@ -115,16 +115,20 @@ def build_workbook(students: list) -> openpyxl.Workbook:
         is_alt = (row_idx % 2 == 0)
         row_bg = alt_fill if is_alt else None
 
-        overall = student.get("overall", 0)
+        overall = student.get("overall")
+        try:
+            band = float(overall)  # used for the row colour only
+        except (TypeError, ValueError):
+            band = None  # missing or not a number: leave the row uncoloured
 
         def cell(col_name, value, align=center, is_score=False):
             col = COL_IDX[col_name]
             c   = ws.cell(row=row_idx, column=col, value=value)
             c.alignment = align
             c.border    = thin_border()
-            if is_score and overall >= 7.0:
+            if is_score and band is not None and band >= 7.0:
                 c.fill = green_fill
-            elif is_score and 6.0 <= overall <= 6.5:
+            elif is_score and band is not None and 6.0 <= band <= 6.5:
                 c.fill = yellow_fill
             elif row_bg:
                 c.fill = row_bg
@@ -146,7 +150,7 @@ def build_workbook(students: list) -> openpyxl.Workbook:
         cell("Nhận xét chung", student.get("notes", ""), align=left)
 
         # Row height: scale with remarks length so text is visible
-        notes_text = student.get("notes", "")
+        notes_text = str(student.get("notes") or "")
         col_width_chars = 70  # matches Nhận xét chung column width
         estimated_lines = max(1, len(notes_text) // col_width_chars + notes_text.count("\n") + 1)
         ws.row_dimensions[row_idx].height = max(30, min(estimated_lines * 15, 300))
@@ -185,6 +189,9 @@ def build_workbook(students: list) -> openpyxl.Workbook:
 
 
 def main():
+    # Vietnamese file names must print even when Windows output is not UTF-8
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Compile IELTS Speaking Excel report")
     parser.add_argument("--data",   required=True, help="JSON string of student data")
     parser.add_argument("--output", required=True, help="Output .xlsx path")

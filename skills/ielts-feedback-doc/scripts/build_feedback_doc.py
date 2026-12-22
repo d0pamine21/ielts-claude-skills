@@ -64,9 +64,12 @@ def now_iso() -> str:
 
 
 def xml_escape(s: str) -> str:
+    # Drop control characters that XML 1.0 forbids; Word refuses to open a file containing them.
+    s = "".join(c for c in s if c in "\t\n\r" or (c >= " " and c not in "\ufffe\uffff"))
     return (s.replace("&", "&amp;")
              .replace("<", "&lt;")
-             .replace(">", "&gt;"))
+             .replace(">", "&gt;")
+             .replace('"', "&quot;"))
 
 
 def initials_from(name: str) -> str:
